@@ -47,6 +47,7 @@ fun TokiroTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
+        typography = TokiroTypography(),
         content = content
     )
 }
