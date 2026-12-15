@@ -6,7 +6,7 @@
 
 Agenda personal multiplataforma · Kotlin · Compose Multiplatform
 
-**Estado:** Sprint 1 en curso · Project Foundation
+**Estado:** Transición Sprint 1 → Sprint 2 · Cierre técnico por confirmar
 
 </div>
 
@@ -36,7 +36,7 @@ El MVP no incluirá cuentas, backend, sincronización entre dispositivos, iOS na
 | Lenguaje | Kotlin |
 | Entorno | IntelliJ IDEA |
 | Interfaz | Compose Multiplatform y Material 3 |
-| Multiplataforma | Kotlin Multiplatform (Android, JVM Desktop, Kotlin/Wasm) |
+| Multiplataforma | Kotlin Multiplatform (Android, JVM Desktop, Kotlin/JS y Kotlin/Wasm) |
 | Navegación | Navigation Compose |
 | Arquitectura y estado | Clean Architecture simplificada, MVVM y UDF |
 | Asincronía | Coroutines, Flow y StateFlow |
@@ -54,7 +54,7 @@ El proyecto tiene cuatro módulos Gradle y tres capas previstas en el código co
 ```text
 androidApp/      # Entrada Android
 desktopApp/      # Entrada Windows (JVM)
-webApp/          # Entrada web (Wasm)
+webApp/          # Entrada web (JS y Wasm)
 shared/
 └── src/commonMain/kotlin/  # Código compartido; paquetes previstos
     ├── presentation/      # Pantallas, componentes, ViewModels y estado
@@ -76,15 +76,15 @@ Tokiro combina una estética japonesa minimalista con rojo, negro y tonos neutro
 | Rojo de marca | `#C62828` | `#C62828` |
 | Acento | `#C62828` | `#EF5350` |
 
-Las capturas y los activos gráficos definitivos se incorporarán conforme avance el desarrollo.
+El Sprint 1 incorpora el símbolo vectorial, Manrope, temas y navegación Floating Icon (icono activo blanco sobre cuadrado rojo elevado). Verificar el resultado final por plataforma; las capturas definitivas quedan pendientes.
 
 ## Roadmap
 
 | Sprint | Objetivo | Versión objetivo | Estado |
 |---|---|---|---|
 | 0 | Project Planning | — | Completado |
-| 1 | Project Foundation | `v0.1.0` | En curso |
-| 2 | Daily Agenda UI | `v0.2.0` | Pendiente |
+| 1 | Project Foundation | `v0.1.0` | Implementación guiada; cierre por confirmar |
+| 2 | Daily Schedule UI | `v0.2.0` | Pendiente |
 | 3 | Domain & State Management | `v0.3.0` | Pendiente |
 | 4 | Event Management | `v0.4.0` | Pendiente |
 | 5 | Category Management | `v0.5.0` | Pendiente |
@@ -93,7 +93,7 @@ Las capturas y los activos gráficos definitivos se incorporarán conforme avanc
 
 ## Metodología de desarrollo
 
-La estrategia inicial contempla GitHub Flow, ramas temporales, Conventional Commits, Issues, Pull Requests, GitHub Projects y revisiones de código. El código y los commits se escribirán en inglés. La interfaz será en español.
+Utilizamos Git desde la terminal de SourceTree, una rama por bloque funcional o sprint, Conventional Commits y un merge al finalizar el bloque. GitHub Projects queda descartado. El código y los commits se escriben en inglés; interfaz y explicaciones en español. Textos, dimensiones, colores y tipografía centralizados desde el inicio.
 
 El desarrollo será incremental: analizar, diseñar, implementar, probar, revisar y documentar. Se priorizará la comprensión del código y la justificación de las decisiones frente a la velocidad de implementación.
 
@@ -112,10 +112,14 @@ Estados según las pruebas comunicadas durante el desarrollo; volver a comprobar
 
 ## Documentación
 
-La revisión v1.1 de los documentos Markdown sustituye las decisiones técnicas del PDF histórico v1.0.
+La revisión v1.2 de los documentos Markdown sustituye las decisiones técnicas del PDF histórico v1.0.
 
 - [Definición del proyecto (ES)](docs/project-definition.es.md): requisitos, arquitectura, reglas de negocio, diseño, backlog y roadmap.
 - [Project Definition (EN)](docs/project-definition.md): versión inglesa del documento maestro.
+
+- [Guía de desarrollo](docs/development-guidelines.md).
+- [Estado actual y transición](docs/project-status.md).
+- [Product Backlog](docs/product-backlog.md).
 
 ## Autor
 

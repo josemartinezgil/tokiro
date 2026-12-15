@@ -1,6 +1,6 @@
 # Tokiro — Project Definition Document
 
-**Sprint 0 · Revision v1.1 during Sprint 1 · 2026-12-15**
+**Sprint 0 · Revision v1.2 at Sprint 1 handoff · 2026-12-15**
 
 Brand: 時 tokiro. — *Tu tiempo. Tu ritmo.*
 
@@ -16,11 +16,11 @@ Tokiro is a multiplatform personal agenda for Android, Windows and web for plann
 
 ## 2. Technology and architecture
 
-Kotlin Multiplatform, IntelliJ IDEA, Gradle Kotlin DSL, Compose Multiplatform, Material 3, Navigation Compose (compatible multiplatform version), ViewModel, Coroutines, Flow/StateFlow, kotlinx-datetime and kotlin.test. Room Multiplatform/SQLite and Preferences DataStore are storage candidates, not final web decisions. Validate dependency compatibility across all three targets before adoption. Manual dependency injection first; GitHub Actions progressively. No Hilt or extra Gradle modules until justified.
+Kotlin Multiplatform, IntelliJ IDEA, Gradle Kotlin DSL, Compose Multiplatform, Material 3, Navigation Compose (compatible multiplatform version), ViewModel, Coroutines, Flow/StateFlow, kotlinx-datetime and kotlin.test. Room Multiplatform/SQLite and Preferences DataStore are storage candidates, not final web decisions. Validate dependency compatibility across all four compilation targets (Android, JVM, JS and Wasm) before adoption. Manual dependency injection first; GitHub Actions progressively. No Hilt or extra Gradle modules until justified.
 
 Use simplified Clean Architecture, MVVM and unidirectional data flow. Organize common code in `shared/src/commonMain/kotlin` with packages `presentation`, `domain`, `data`. Presentation handles UI, ViewModels, state and actions. Domain contains models, rules and repository contracts; use cases only where justified. Data implements repositories, initially in-memory, then local storage adapters, entities, DAOs and mappers where applicable. Presentation and data depend on domain, not the reverse; domain must not depend on Android, Compose or a concrete storage implementation. The composition root supplies implementations.
 
-Project name `Tokiro`, repository `josemartinezgil/tokiro`, proposed package `com.josemartinez.tokiro` (verify the actual identifier in Gradle). Local root: `C:\Projects\TOKIRO`.
+Project name `Tokiro`, repository `josemartinezgil/tokiro`, Kotlin package `com.josemartinez.tokiro` as shown in App.kt (shared namespace `com.josemartinez.tokiro.shared`; Android applicationId not verified). Local root: `C:\Projects\TOKIRO`.
 
 ### Generated modules
 
@@ -29,7 +29,7 @@ Project name `Tokiro`, repository `josemartinezgil/tokiro`, proposed package `co
 | `shared` | Shared UI, domain and state; data contracts and adapters. |
 | `androidApp` | Android entry point. |
 | `desktopApp` | JVM desktop entry point for Windows. |
-| `webApp` | Browser entry point via Kotlin/Wasm. |
+| `webApp` | Browser entry point via Kotlin/JS and Kotlin/Wasm. |
 
 Each installation or storage context has its own independent agenda. No backend or synchronization. iPhone access is planned through Safari and, if validated, a home-screen web app. Native iOS is excluded. Validate Safari, web installation, offline caching and persistence before MVP completion; validate storage feasibility before Sprint 6. Do not assume that Android/desktop dependencies also support web.
 
@@ -75,7 +75,7 @@ Use a predefined color palette initially. The exact policy for renaming Otros is
 
 ## 4. Design system
 
-Approved logo concept A (Minimal): vertical red kanji 時, wordmark `tokiro.`, red dot; compact top bar uses red kanji, white wordmark and red dot on black. Tagline: Tu tiempo. Tu ritmo. Manrope is the application typeface; Japanese contemporary minimalism, Red Balance + Red Signature. Final production logo/icon assets are pending.
+Approved logo concept A (Minimal): vertical red kanji 時, wordmark `tokiro.`, red dot; compact top bar uses red kanji, white wordmark and red dot on black. Tagline: Tu tiempo. Tu ritmo. Manrope is the application typeface; Japanese contemporary minimalism, Red Balance + Red Signature. Initial vector symbol and PNG/ICO assets were prepared during Sprint 1; final platform validation remains to be confirmed.
 
 | Token | Carbon Light | Carbon Black |
 |---|---|---|
@@ -89,11 +89,11 @@ Approved logo concept A (Minimal): vertical red kanji 時, wordmark `tokiro.`, r
 | Brand | `#C62828` | `#C62828` |
 | Accent | `#C62828` | `#EF5350` |
 
-Additional brand reference colors: `#8E1B1B`, `#FFEBEE`, `#757575`, `#F7F7F7`. Date header uses light gray month, white weekday and `#EF5350` day number/calendar accent in both themes. System theme is the default. Typography: 800 for logo, 700 titles, 600 subheadings/actions, 500 hour labels, 400 body; provisional sizes 32/28/22/18/14/12 sp. Verify contrast, touch targets, text scaling and short-event rendering.
+Additional brand reference colors: `#8E1B1B`, `#FFEBEE`, `#757575`, `#F7F7F7`. Date header uses light gray month, white weekday and `#EF5350` day number/calendar accent in both themes. System theme is the default. Typography uses Manrope Regular, Medium, SemiBold and Bold (400/500/600/700), Material 3 default style sizes and customized weights in Typography.kt; sizes may be refined in Sprint 2. Verify contrast, touch targets, text scaling and short-event rendering.
 
 ## 5. UX and navigation
 
-Four top-level destinations: Agenda, Calendario, Categorías, Ajustes. Bottom navigation is black with red selected icon/text, gray unselected, labels visible; hide it during event creation/editing. Launch on today’s agenda.
+Four top-level destinations: Agenda, Calendario, Categorías, Ajustes. Bottom navigation uses the selected Floating Icon design: themed surface, white selected icon on a raised rounded red square, active label in theme accent, gray unselected items and visible labels. No Material 3 oval. Hide it during event creation/editing. Launch on today’s agenda.
 
 - Agenda: branding, date header, week selector, scrollable 24-hour timeline, proportional event blocks, add button and empty-slot creation. Today shortcut and current-time indicator are P1.
 
@@ -123,24 +123,16 @@ Potential reusable components: `TokiroTopBar`, `DateHeader`, `WeekSelector`, `Da
 
 ## 7. Git and GitHub
 
-Initial proposed baseline: GitHub Flow (`main` + temporary branches), public portfolio repository, merge commits, Conventional Commits, GitHub Projects, English issues/PRs/documentation. These settings were not individually selected and remain adjustable. The user confirms creation of the public remote repository and local repository through SourceTree; initial commit, remote connection, push and GitHub Projects are pending. SourceTree is the primary Git client.
+Public repository `josemartinezgil/tokiro`; use Git commands in the SourceTree terminal. Stable `main` plus one branch per functional block or sprint; English Conventional Commits (`feat`, `fix`, `refactor`, `build`, `docs`, `test`, `chore`). Review `git status` and `git diff` before staging. Push at meaningful checkpoints; merge after validation, not after every small task. PRs optional when useful. No GitHub Projects: planning in Markdown. Branch deletion is optional; never commit secrets.
 
-Branches: `feature/`, `fix/`, `refactor/`, `docs/`, `test/`, `chore/`, `hotfix/`; lowercase English kebab-case. Commits: `type(scope): description` using imperative English. Types: feat, fix, refactor, docs, test, style (formatting), chore, build, ci, perf. Example: `fix(events): prevent overlapping events`.
-
-Workflow: issue and criteria → update main → create branch → analyze and implement → small commits → tests → PR with changes and linked issue → self-review → merge → close issue and delete branch.
-
-Board: Backlog, Ready, In Progress, In Review, Done. Labels: feature, bug, enhancement, documentation, design, testing, refactor, architecture. Milestones by sprint. Versioning inspired by SemVer; tags and releases. CI later: build, unit tests, lint; protect main when supported, do not require a separate reviewer for solo work. Never commit secrets.
-
-**Definition of Done:** acceptance criteria met, build passes, no known introduced errors, architecture and naming respected, readable and non-duplicated code, relevant tests run, documentation updated if applicable, PR reviewed and merged. Apply relevant criteria to documentation-only tasks.
-
-Proposed repository docs: `README.md`, `CHANGELOG.md`, `docs/project-definition.md`, optional `docs/architecture.md`, `docs/design-system.md`, `docs/business-rules.md`, `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/`, `.github/workflows/`. Create progressively.
+**Definition of Done:** acceptance criteria, applicable build/runtime checks and tests, no known introduced errors, architecture and centralized configuration respected, documentation updated and integration confirmed. See [development-guidelines.md](development-guidelines.md).
 
 ## 8. Roadmap
 
 | Sprint | Version | Deliverable |
 |---|---|---|
 | 1 — Project Foundation | v0.1.0 | Runnable project, themes, resources, package structure and four navigable destinations. |
-| 2 — Daily Agenda UI | v0.2.0 | 24-hour timeline, calendar and sample event blocks. |
+| 2 — Daily Schedule UI | v0.2.0 | 24-hour timeline, calendar and sample event blocks. |
 | 3 — Domain & State Management | v0.3.0 | Models, rules, in-memory repositories, ViewModel, reactive state and tests. |
 | 4 — Event Management | v0.4.0 | Event CRUD, bottom sheet, validation and cross-midnight events. |
 | 5 — Category Management | v0.5.0 | Category CRUD, colors and safe reassignment. |
@@ -157,7 +149,7 @@ Mentoring method: analyze, introduce necessary theory, design responsibilities, 
 
 Epics: EP01 Project Foundation; EP02 Design System; EP03 Daily Agenda; EP04 Calendar & Navigation; EP05 Event Management; EP06 Category Management; EP07 Local Persistence; EP08 Settings & Preferences; EP09 Quality Assurance; EP10 Documentation & Release.
 
-P0 = mandatory; P1 = important but deferrable with explicit decision; P2 = future desirable. 62 tasks: 57 P0 and 5 P1. IDs are internal, not actual GitHub issue numbers. Group related tasks into PRs when appropriate.
+P0 = mandatory; P1 = important but deferrable with explicit decision; P2 = future desirable. 62 tasks: 57 P0 and 5 P1. IDs are internal, not actual GitHub issue numbers. Group related tasks into functional branches; PRs are optional.
 
 | ID | Sprint | Area | Task | Priority |
 |---|---:|---|---|---|
@@ -184,7 +176,7 @@ P0 = mandatory; P1 = important but deferrable with explicit decision; P2 = futur
 | TK-021 | 3 | Domain | Implement event validation rules | P0 |
 | TK-022 | 3 | Domain | Implement overlap detection | P0 |
 | TK-023 | 3 | Domain | Implement cross-midnight date logic | P0 |
-| TK-024 | 3 | Domain | Implement AgendaViewModel | P0 |
+| TK-024 | 3 | Domain | Implement ScheduleViewModel | P0 |
 | TK-025 | 3 | Domain | Implement reactive UI state | P0 |
 | TK-026 | 3 | Testing | Test event business rules | P0 |
 | TK-027 | 3 | Domain | Implement in-memory repositories | P0 |
@@ -245,6 +237,6 @@ Recurrence (highest future priority), duplication, reminders, weekly view, stati
 
 ## 12. Open decisions and next step
 
-Confirm Git settings, public license policy, actual package identifier, final production logo/icon, SDK/dependency versions, accessibility contrast, temporal limits and time-zone policy. These are implementation decisions, not claims of completed work. The starter project has been generated. The user reports Android and web running on the PC and Desktop compiling; Safari on iPhone remains unvalidated. Recheck execution after moving to NTFS and consolidating the project root. No business features or their tests have been implemented.
+See [project-status.md](project-status.md) for handoff status and pending verification, and [product-backlog.md](product-backlog.md) for the live 62-task backlog. Sprint 1 is at handoff: confirm final commit, merge, push and runtime checks. Safari on iPhone, web storage, project licensing, accessibility and temporal policies remain open. No event domain or persistence implementation has been verified.
 
-Next: continue Sprint 1 — TK-002, review pending files in SourceTree and make the initial commit. Keep iPhone validation open without blocking shared development.
+Next: Sprint 2 — TK-010, ScheduleScreen layout, after confirming Sprint 1 and the current branch. Keep monthly calendar TK-016 within the original scope.
