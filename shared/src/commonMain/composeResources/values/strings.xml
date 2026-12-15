@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App -->
+    <string name="app_name">Tokiro</string>
+    <string name="app_logo">tokiro</string>
+    <string name="app_logo_dot">.</string>
+    <string name="app_slogan">Tu tiempo. Tu ritmo.</string>
+
+    <!-- Navigation -->
+    <string name="nav_schedule">Agenda</string>
+    <string name="nav_calendar">Calendario</string>
+    <string name="nav_categories">Categorías</string>
+    <string name="nav_settings">Ajustes</string>
+
+</resources>

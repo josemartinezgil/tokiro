@@ -10,13 +10,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.painter.Painter
+import com.josemartinez.tokiro.presentation.theme.Dimensions
 import com.josemartinez.tokiro.presentation.theme.TokiroRed
 import com.josemartinez.tokiro.presentation.theme.TokiroWhite
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import tokiro.shared.generated.resources.Res
+import tokiro.shared.generated.resources.app_logo
+import tokiro.shared.generated.resources.app_logo_dot
 import tokiro.shared.generated.resources.tokiro_symbol
-import androidx.compose.ui.graphics.painter.Painter
 import tokiro.shared.generated.resources.tokiro_icon
 
 @Composable
@@ -30,19 +33,19 @@ fun TokiroLogo(
         Image(
             painter = painterResource(Res.drawable.tokiro_symbol),
             contentDescription = null,
-            modifier = Modifier.size(36.dp)
+            modifier = Modifier.size(Dimensions.logoSize)
         )
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(Dimensions.logoSpacing))
 
         Text(
-            text = "tokiro",
+            text = stringResource(Res.string.app_logo),
             color = TokiroWhite,
             style = MaterialTheme.typography.headlineMedium
         )
 
         Text(
-            text = ".",
+            text = stringResource(Res.string.app_logo_dot),
             color = TokiroRed,
             style = MaterialTheme.typography.headlineMedium
         )
