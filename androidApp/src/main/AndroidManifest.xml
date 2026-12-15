@@ -3,9 +3,9 @@
 
     <application
             android:allowBackup="true"
-            android:icon="@mipmap/ic_launcher"
-            android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:icon="@drawable/tokiro_icon"
+            android:roundIcon="@drawable/tokiro_icon"
+            android:label="Tokiro"
             android:supportsRtl="true"
             android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity

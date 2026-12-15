@@ -20,6 +20,9 @@ compose.desktop {
         mainClass = "com.josemartinez.tokiro.MainKt"
 
         nativeDistributions {
+            windows {
+                iconFile.set(project.file("tokiro_icon.ico"))
+            }
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "com.josemartinez.tokiro"
             packageVersion = "1.0.0"
